@@ -82,9 +82,19 @@
             0,
             0,
             0});
+            this.effectIntensityField.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             this.effectIntensityField.Name = "effectIntensityField";
             this.effectIntensityField.Size = new System.Drawing.Size(191, 22);
             this.effectIntensityField.TabIndex = 165;
+            this.effectIntensityField.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             // 
             // label1
             // 

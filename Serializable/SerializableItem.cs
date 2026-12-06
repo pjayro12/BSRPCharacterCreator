@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace BSRPCharacterCreator
 {
-    public class SerializableEffect
+    public class SerializableItem
     {
-        public int EffectType = 0;
-        public byte EffectIntensity = 0;
+        public int ItemType { get; set; } = -1;
+        public uint CustomItemID { get; set; } = 0;
     }
 }

@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Policy;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
@@ -750,14 +750,16 @@ namespace BSRPCharacterCreator
                     return;
                 }
 
-                string serializedData = JsonConvert.SerializeObject(CharacterData, Formatting.Indented, new JsonSerializerSettings
+                JsonSerializerOptions options = new JsonSerializerOptions()
                 {
-                    ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-                });
+                    WriteIndented = true
+                };
 
-                File.WriteAllText(chooseExportDirectory.SelectedPath + "\\" + nameField.Text + ".json", serializedData);
+                string serializedData = JsonSerializer.Serialize<SavedCharacterData>(CharacterData, options);
 
-                responseText.Text = "Export successful.";
+                File.WriteAllText(chooseExportDirectory.SelectedPath + "\\" + nameField.Text.Replace(" ", "_").Replace("/", "").Replace("\\", "") + ".json", serializedData);
+
+                responseText.Text = "Response: Export successful.";
             }
         }
 
@@ -787,7 +789,7 @@ namespace BSRPCharacterCreator
 
                 try
                 {
-                    data = JsonConvert.DeserializeObject<SavedCharacterData>(File.ReadAllText(importFileDialog.FileName));
+                    data = JsonSerializer.Deserialize<SavedCharacterData>(File.ReadAllText(importFileDialog.FileName));
                 } catch (Exception ex) {
                     responseText.Text = "PROGRAM ERROR: " + ex.Message;
 
@@ -797,7 +799,7 @@ namespace BSRPCharacterCreator
                 responseText.Text = "Response: Imported character data successfully.";
 
 
-                nameField.Text = data.Name;
+                nameField.Text = data.Name.Replace("_", " ");
 
                 maxHPField.Value = (decimal) data.MaxHP;
                 hpField.Value = (decimal) data.HP;

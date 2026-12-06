@@ -8,7 +8,7 @@ namespace BSRPCharacterCreator
 {
     public class SerializableAmmo
     {
-        public int AmmoType = -1;
-        public ushort AmmoCount = 0;
+        public int AmmoType { get; set; } = -1;
+        public ushort AmmoCount { get; set; } = 0;
     }
 }

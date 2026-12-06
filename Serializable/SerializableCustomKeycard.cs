@@ -8,6 +8,6 @@ namespace BSRPCharacterCreator
 {
     public class SerializableCustomKeycard
     {
-        public uint KeycardRoleID = 0;
+        public uint KeycardRoleID { get; set; } = 0;
     }
 }
