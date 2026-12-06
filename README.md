@@ -1,4 +1,4 @@
-you can find the executable file on the right side where it says Releases ((https://github.com/pjayro12/BSRPCharacterCreator/releases/latest))
+you can find the executable file on the right side where it says Releases (https://github.com/pjayro12/BSRPCharacterCreator/releases/latest)
 
 this application is used to manually create character data for use in the Blacksite RP SCP: SL server
 
