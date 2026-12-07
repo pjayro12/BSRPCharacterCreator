@@ -9,11 +9,10 @@ BSRP General RP Guidelines Google Docs link: https://docs.google.com/document/d/
 
 Instructions:
 
-1. Make sure you have the any rank 4+ in the server
-2. Run the application
-3. Edit anything you want to
-4. Export it to a .json file
-5. Send the contents of the .json file to pjayro12 on Discord, or make a Discord ticket and send it there
+1. Run the application
+2. Edit anything you want to
+3. Export it to a .json file
+4. Send the contents of the .json file to pjayro12 on Discord, or make a Discord ticket and send it there
 
 Discord server invite link: https://discord.gg/5t5WZMCnnW
 
